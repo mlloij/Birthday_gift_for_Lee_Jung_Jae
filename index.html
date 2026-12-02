@@ -409,7 +409,7 @@
       color: var(--rose);
     }
 
-    max-width: 700px {
+    @media (max-width: 600px) {
         .page 
         {
         margin: 10px;
@@ -464,6 +464,49 @@ body {
 /* Светлые карточки поверх клетчатого фона */
 .photo-card {
     background-color: #fffdf9;
+}
+/* ===== MOBILE VERSION ===== */
+
+@media screen and (max-width: 480px) {
+
+    .photo-caption {
+        font-size: 17px;
+    }
+
+    .intro h2 {
+        font-size: 36px;
+    }
+
+    .intro p {
+        font-size: 15px;
+    }
+
+}
+/* ===== MEMORIES: MOBILE VERSION ===== */
+
+@media screen and (max-width: 480px) {
+
+    .photo-card {
+        width: 100%;
+        max-width: 310px;
+        margin: 10px auto;
+        box-sizing: border-box;
+    }
+
+    .photo-card img {
+        display: block;
+        width: 100%;
+        height: auto !important;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain !important;
+    }
+
+    .photo-caption {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
 }
   </style>
 </head>
@@ -558,7 +601,7 @@ body {
     </section>
 
     <section class="section" id="memories">
-      <h2> Memories 🎞️</h2>
+      <h2>Little Memories 🎞️</h2>
 
       <div class="film-strip">
         <img src="images/lee-film-1.jpg" alt="Lee Jung Jae">

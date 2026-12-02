@@ -628,21 +628,46 @@ body {
         SUPABASE_KEY
     );
     const loveCount = document.getElementById("loveCount");
-    const loveButton = document.getElementById("loveButton");
-    const loveMessage = document.getElementById("loveMessage");
+const loveButton = document.getElementById("loveButton");
+const loveMessage = document.getElementById("loveMessage");
 
-    let count = Number(localStorage.getItem("leeLoveCount") || 0);
-    loveCount.textContent = count;
+// Загружаем общее число из Supabase
+async function loadLoveCount() {
+    const { data, error } = await supabaseClient
+        .from("love_counter")
+        .select("count")
+        .eq("id", 1)
+        .single();
 
-    loveButton.addEventListener("click", function () {
-      count++;
-      loveCount.textContent = count;
+    if (error) {
+        console.error("Counter loading error:", error);
+        return;
+    }
 
-      localStorage.setItem("leeLoveCount", count);
+    loveCount.textContent = data.count;
+}
 
-      loveMessage.textContent =
-        "You are part of this little universe ♡";
-    });
+loadLoveCount();
+
+// Обрабатываем нажатие
+loveButton.addEventListener("click", async function () {
+    loveButton.disabled = true;
+
+    const { data, error } = await supabaseClient
+        .rpc("increment_love_counter");
+
+    if (error) {
+        console.error("Counter update error:", error);
+        loveMessage.textContent = "Something went wrong. Try again ♡";
+        loveButton.disabled = false;
+        return;
+    }
+
+    loveCount.textContent = data;
+    loveMessage.textContent = "You are part of this little universe ♡";
+
+    loveButton.disabled = false;
+});
 
     // Birthday wishes demo
     const wishForm = document.getElementById("wishForm");

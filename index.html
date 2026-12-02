@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Love for Lee ♡</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== MAGICAL TWINKLING ===== */
+
+.ambient-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 998;
+    color: #e8a4c4;
+    font-size: 16px;
+    text-shadow: 0 0 8px #f5b8d2;
+    animation: gentleTwinkle 2.5s ease-in-out forwards;
+}
+
+@keyframes gentleTwinkle {
+    0% {
+        opacity: 0;
+        transform: scale(0.4) rotate(0deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2) rotate(45deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5) rotate(90deg);
+    }
+}
+    /* ===== FLOATING HEARTS ===== */
+
+#floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    animation: heartFloat linear forwards;
+    opacity: 0;
+    user-select: none;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.8;
+    }
+    85% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* ===== LITTLE RIBBONS ===== */
+
+.love-ribbon {
+    position: relative;
+}
+
+.love-ribbon::after {
+    content: "🎀";
+    position: absolute;
+    top: -17px;
+    right: 12px;
+    font-size: 27px;
+    transform: rotate(12deg);
+    pointer-events: none;
+}
+
+/* ===== SOFT APPEAR EFFECT ===== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== LITTLE SPARKLES ===== */
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    animation: sparklePop 0.8s ease-out forwards;
+}
+
+@keyframes sparklePop {
+    0% {
+        transform: scale(0.3);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.8) translateY(-20px);
+        opacity: 0;
+    }
+}
+    :root {
+      --cream: #fff8f1;
+      --pink: #f3ddd6;
+      --rose: #bd8074;
+      --brown: #80594d;
+      --dark: #60443b;
+
+      --font-main: 'Quicksand', sans-serif;
+      --font-hand: 'Patrick Hand', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(#dfb9a9 0.8px, transparent 0.8px);
+      background-size: 15px 15px;
+      color: var(--brown);
+      font-family: var(--font-main);
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+      background: rgba(255, 248, 241, 0.96);
+      border: 2px solid #e8c9bc;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px #a77c6b22;
+    }
+
+    header {
+      text-align: center;
+      padding: 15px;
+      border-bottom: 1px dashed #c99a8b;
+    }
+
+    header h1 {
+      font-family: var(--font-hand);
+      font-size: 42px;
+      margin: 10px 0;
+      color: var(--rose);
+    }
+
+    header p {
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 15px;
+    }
+
+    nav a {
+      color: var(--brown);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    nav a:hover {
+      color: var(--rose);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+      align-items: center;
+      padding: 35px 10px;
+    }
+
+   .photo-card {
+  position: relative;
+  background: #fffdf9;
+  padding: 13px 13px 22px;
+  padding-bottom: 28px;
+  transform: rotate(-3deg);
+  box-shadow: 3px 7px 18px #80594d30;
+  border: 1px solid #eadbd2;
+  border-radius: 2px;
+  max-width: 390px;
+  margin: 15px auto;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Маленькая декоративная ленточка */
+.photo-card::before {
+  content: "♡";
+  position: absolute;
+  top: -19px;
+  left: 43%;
+  z-index: 2;
+  background: #e9b9b1;
+  color: white;
+  font-size: 23px;
+  width: 65px;
+  height: 28px;
+  text-align: center;
+  line-height: 28px;
+  transform: rotate(-5deg);
+  box-shadow: 0 2px 5px #80594d20;
+}
+
+.photo-card:hover {
+  transform: rotate(0deg) translateY(-7px);
+  box-shadow: 5px 13px 24px #80594d35;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  background: #eadbd2;
+}
+
+.photo-caption {
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 25px;
+  color: #a8756c;
+  margin-top: 15px;
+  letter-spacing: 1px;
+}
+
+    .intro {
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-family: var(--font-hand);
+      font-size: 52px;
+      color: var(--rose);
+      margin-bottom: 5px;
+    }
+
+    .intro p {
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .love-box {
+      background: repeating-linear-gradient(
+        45deg,
+        #f6e5df,
+        #f6e5df 10px,
+        #fff4ed 10px,
+        #fff4ed 20px
+      );
+      border: 2px dashed #d9a79a;
+      border-radius: 20px;
+      text-align: center;
+      padding: 25px;
+      margin: 20px 0;
+    }
+
+    .love-box h3 {
+      font-family: var(--font-hand);
+      font-size: 28px;
+      margin: 0;
+    }
+
+    #loveCount {
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--rose);
+      margin: 10px;
+    }
+
+    button {
+      background: var(--rose);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: var(--font-main);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: var(--brown);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .section {
+      margin: 35px 0;
+      padding: 25px;
+      border: 1px dashed #d6aa9c;
+      border-radius: 18px;
+      background: #fffaf5;
+    }
+
+    .section h2 {
+      text-align: center;
+      font-family: var(--font-hand);
+      font-size: 36px;
+      color: var(--rose);
+    }
+
+    .wish-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    input, textarea {
+      padding: 14px;
+      border: 1px solid #dfbdb0;
+      border-radius: 12px;
+      background: #fffdfb;
+      font-family: var(--font-main);
+      font-size: 15px;
+      color: var(--brown);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .wishes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .wish {
+      background: #f8e9e3;
+      border: 1px solid #e6c6ba;
+      padding: 20px;
+      border-radius: 15px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .wish:nth-child(even) {
+      background: #fff1e8;
+      transform: rotate(1deg);
+    }
+
+    .wish-author {
+      font-family: var(--font-hand);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .film-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #72564b;
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    .film-strip img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border: 5px solid #fff8f1;
+      background: #dfc5b7;
+    }
+
+    footer {
+      text-align: center;
+      font-family: var(--font-hand);
+      font-size: 23px;
+      padding: 25px;
+    }
+
+    .heart {
+      color: var(--rose);
+    }
+
+    max-width: 700px {
+        .page 
+        {
+        margin: 10px;
+        padding: 12px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card img {
+        height: 350px;
+      }
+
+      .intro h2 {
+        font-size: 40px;
+      }
+
+      #loveCount {
+        font-size: 48px;
+      }
+
+      .film-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    /* ===== PINK GINGHAM BACKGROUND ===== */
+
+body {
+    background-color: #fffaf5 !important;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(231, 177, 190, 0.22) 50%,
+            transparent 50%
+        ),
+        linear-gradient(
+            rgba(231, 177, 190, 0.22) 50%,
+            transparent 50%
+        ) !important;
+
+    background-size: 38px 38px;
+    background-attachment: fixed;
+}
+
+/* Нежные цвета сайта */
+body {
+    color: #94747e;
+}
+
+/* Светлые карточки поверх клетчатого фона */
+.photo-card {
+    background-color: #fffdf9;
+}
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header>
+      <p>🐹 BIRTHDAY GIFT 🐹</p>
+      <h1>A Page for Lee Jung Jae </h1>
+      <p>my social: Tik Tok @mll.oij </p>
+    </header>
+
+    <nav>
+      <a href="#home">♡ home</a>
+      <a href="#love">♡ our love</a>
+      <a href="#wishes">♡ wishes</a>
+      <a href="#memories">♡ memories</a>
+    </nav>
+
+    <section class="hero" id="home">
+
+      <div class="photo-card">
+        <img src="images/lee-main.jpg" alt="Lee Jung Jae">
+        <div class="photo-caption"></div>
+      </div>
+
+      <div class="intro">
+        <h2>정재님께, </h2>
+
+        <p>
+          이 사이트는 당신을 위해 만들어졌습니다.
+        </p>
+
+        <p>
+          이곳은 전 세계 사람들이 보내준 작은 메시지, 따뜻한 소망, 사진, 그리고 사랑으로 가득한 공간입니다.
+        </p>
+
+        <p>
+          당신이 다른 사람들에게 베풀었던 만큼, 당신의 하루하루도 행복으로 가득하길 바랍니다.
+        </p>
+
+        <div></div>
+      </div>
+
+    </section>
+
+    <section class="love-box" id="love">
+      <h3> I LOVE LEE JUNG JAE </h3>
+
+      <div id="loveCount">0</div>
+
+      <p>people have sent their love </p>
+
+      <button id="loveButton">
+         COUNT ME IN 
+      </button>
+
+      <p id="loveMessage">
+        one click, one little love
+      </p>
+    </section>
+
+    <section class="section" id="wishes">
+      <h2> Box with wishes ✉️</h2>
+
+      <p style="text-align:center">
+        Leave a birthday message from somewhere in the world.
+      </p>
+
+      <form class="wish-form" id="wishForm">
+        <input
+          type="text"
+          id="wishName"
+          placeholder="Your name or nickname (optional)"
+          maxlength="40"
+        >
+
+        <textarea
+          id="wishText"
+          placeholder="Dear Jung Jae, I wish you... "
+          maxlength="500"
+          required
+        ></textarea>
+
+        <button type="submit">
+          SEND MY WISH 
+        </button>
+      </form>
+
+      <div class="wishes" id="wishesList"></div>
+    </section>
+
+    <section class="section" id="memories">
+      <h2> Memories 🎞️</h2>
+
+      <div class="film-strip">
+        <img src="images/lee-film-1.jpg" alt="Lee Jung Jae">
+        <img src="images/lee-film-2.jpg" alt="Lee Jung Jae">
+        <img src="images/lee-film-3.jpg" alt="Lee Jung Jae">
+        <img src="images/lee-film-4.jpg" alt="Lee Jung Jae">
+      </div>
+    </section>
+
+    <footer>
+         made with love, from all of us ♡
+      
+
+      <span class="heart">이정재 씨, 생일 축하합니다! 🎂</span>
+    </footer>
+
+  </div>
+  <script src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    const SUPABASE_URL = "https://necxriytfutpqgyccutu.supabase.co"
+    const SUPABASE_KEY = "sb_publishable_P0HMV7BJ2HOsEHBBWiToPA_DQ9M1cd-"
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+    const loveCount = document.getElementById("loveCount");
+    const loveButton = document.getElementById("loveButton");
+    const loveMessage = document.getElementById("loveMessage");
+
+    let count = Number(localStorage.getItem("leeLoveCount") || 0);
+    loveCount.textContent = count;
+
+    loveButton.addEventListener("click", function () {
+      count++;
+      loveCount.textContent = count;
+
+      localStorage.setItem("leeLoveCount", count);
+
+      loveMessage.textContent =
+        "You are part of this little universe ♡";
+    });
+
+    // Birthday wishes demo
+    const wishForm = document.getElementById("wishForm");
+    const wishesList = document.getElementById("wishesList");
+
+    let wishes = [];
+
+    async function loadWishes() {
+    const { data, error } = await supabaseClient
+        .from("wishes")
+        .select("id, name, message, created_at")
+        .eq("approved", true)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Ошибка загрузки пожеланий:", error);
+        return;
+    }
+
+    wishes = data || [];
+    displayWishes();
+}
+    function displayWishes() {
+      wishesList.innerHTML = "";
+
+      wishes.slice().reverse().forEach(function (wish) {
+        const card = document.createElement("div");
+        card.className = "wish";
+
+        const author = document.createElement("div");
+        author.className = "wish-author";
+        author.textContent = wish.name || "Someone from the world ♡";
+
+        const text = document.createElement("div");
+        text.textContent = wish.text;
+
+        card.appendChild(author);
+        card.appendChild(text);
+        wishesList.appendChild(card);
+      });
+    }
+
+    displayWishes();
+
+    wishForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      console.log("ФОРМА СРАБОТАЛА!");
+
+      const name = document.getElementById("wishName").value.trim();
+      const text = document.getElementById("wishText").value.trim();
+
+      if (!text) return;
+
+      wishes.push({
+        name: name,
+        text: text
+      });
+
+     console.log("Кнопка отправки нажата!", name, text);
+     const success = await sendWish(name, text);
+     if (!success) return;
+
+      displayWishes();
+      wishForm.reset();
+    });
+    async function sendWish(name, message) {
+    console.log("SENDWISH запущен", name, message);
+    const { data, error } = await supabaseClient
+        .from("wishes")
+        .insert([
+            {
+                name: name || null,
+                message: message,
+                approved: false
+            }
+        ]);
+
+    if (error) {
+        console.error("Ошибка:", error);
+        alert("Не удалось отправить пожелание. Попробуй ещё раз!");
+        return false;
+    }
+
+    alert("Твоё пожелание отправлено на модерацию! ♡");
+    return true;
+}
+loadWishes();
+// ===== FLOATING HEARTS =====
+
+const heartContainer = document.createElement("div");
+heartContainer.id = "floating-hearts";
+document.body.appendChild(heartContainer);
+
+function createFloatingHeart() {
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+
+    const hearts = ["♡", "♥"];
+    heart.textContent = hearts[
+        Math.floor(Math.random() * hearts.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (7 + Math.random() * 6) + "s";
+
+    heartContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 14000);
+}
+
+setInterval(createFloatingHeart, 700);
+
+// ===== HEARTS WHEN CLICKING =====
+
+document.addEventListener("click", function(event) {
+    const sparkle = document.createElement("span");
+    sparkle.className = "sparkle";
+    sparkle.textContent = "♡";
+
+    sparkle.style.left = event.clientX + "px";
+    sparkle.style.top = event.clientY + "px";
+    sparkle.style.fontSize = "25px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 800);
+});
+
+// ===== SMOOTH APPEARANCE =====
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll("section, .photo-card").forEach(element => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+});
+/* ===== AMBIENT SPARKLES ===== */
+
+function createAmbientSparkle() {
+    const star = document.createElement("span");
+
+    star.className = "ambient-sparkle";
+    star.textContent = "✧";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 2600);
+}
+
+setInterval(createAmbientSparkle, 1200);
+  </script>
+
+</body>
+</html>

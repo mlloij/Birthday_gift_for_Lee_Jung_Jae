@@ -650,7 +650,15 @@ async function loadLoveCount() {
 loadLoveCount();
 
 // Обрабатываем нажатие
+// Проверяем, нажимал ли посетитель кнопку раньше
+if (localStorage.getItem("leeLoveClicked") === "true") {
+    loveButton.disabled = true;
+    loveMessage.textContent = "You've already sent your love ♡";
+}
+
 loveButton.addEventListener("click", async function () {
+    if (localStorage.getItem("leeLoveClicked") === "true") return;
+
     loveButton.disabled = true;
 
     const { data, error } = await supabaseClient
@@ -663,10 +671,10 @@ loveButton.addEventListener("click", async function () {
         return;
     }
 
-    loveCount.textContent = data;
-    loveMessage.textContent = "You are part of this little universe ♡";
+    localStorage.setItem("leeLoveClicked", "true");
 
-    loveButton.disabled = false;
+    loveCount.textContent = data;
+    loveMessage.textContent = "Thank you for your love ♡";
 });
 
     // Birthday wishes demo

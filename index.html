@@ -649,16 +649,19 @@ async function loadLoveCount() {
 
 loadLoveCount();
 
-// Обрабатываем нажатие
-// Проверяем, нажимал ли посетитель кнопку раньше
+let isClicking = false;
+
 if (localStorage.getItem("leeLoveClicked") === "true") {
     loveButton.disabled = true;
     loveMessage.textContent = "You've already sent your love ♡";
 }
 
 loveButton.addEventListener("click", async function () {
-    if (localStorage.getItem("leeLoveClicked") === "true") return;
+    if (isClicking || localStorage.getItem("leeLoveClicked") === "true") {
+        return;
+    }
 
+    isClicking = true;
     loveButton.disabled = true;
 
     const { data, error } = await supabaseClient
@@ -667,6 +670,7 @@ loveButton.addEventListener("click", async function () {
     if (error) {
         console.error("Counter update error:", error);
         loveMessage.textContent = "Something went wrong. Try again ♡";
+        isClicking = false;
         loveButton.disabled = false;
         return;
     }
